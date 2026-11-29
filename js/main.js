@@ -1,4 +1,28 @@
-document.querySelectorAll('.menu').forEach(b=>b.addEventListener('click',()=>document.querySelector('.nav-links').classList.toggle('open')));
+// Accessible disclosure navigation for mobile and tablet.
+document.querySelectorAll('.menu').forEach(button => {
+  const nav = document.getElementById(button.getAttribute('aria-controls'));
+  if (!nav) return;
+  const setOpen = open => {
+    nav.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  button.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (nav.classList.contains('open') && !nav.contains(event.target) && !button.contains(event.target)) setOpen(false);
+  });
+  const desktop = window.matchMedia('(min-width: 1021px)');
+  desktop.addEventListener('change', () => setOpen(false));
+});
 
 // Keep both halves of each scrolling banner wider than the viewport.
 // Duplicate full phrase sequences to prevent gaps on wide screens.
