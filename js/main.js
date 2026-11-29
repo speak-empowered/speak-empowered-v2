@@ -10,20 +10,28 @@ document.querySelectorAll('.home-ticker').forEach(ticker => {
     ticker.classList.remove('is-ready');
     sets.forEach(set => { set.innerHTML = originalItems; });
     const targetWidth = ticker.clientWidth + 80;
-    while (sets[0].getBoundingClientRect().width < targetWidth) {
-      sets.forEach(set => set.insertAdjacentHTML('beforeend', originalItems));
+    const sequenceWidth = sets[0].getBoundingClientRect().width;
+    if (sequenceWidth > 0) {
+      const repeats = Math.min(100, Math.max(1, Math.ceil(targetWidth / sequenceWidth)));
+      const items = originalItems.repeat(repeats);
+      if (repeats > 1) sets.forEach(set => { set.innerHTML = items; });
     }
     ticker.classList.add('is-ready');
   };
   fillTicker();
   let lastWidth = ticker.clientWidth;
+  let resizeFrame = 0;
   window.addEventListener('resize', () => {
-    const width = ticker.clientWidth;
-    if (width !== lastWidth) {
-      lastWidth = width;
-      fillTicker();
-    }
-  });
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      const width = ticker.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        fillTicker();
+      }
+    });
+  }, { passive: true });
 });
 
 // Preselect the relevant contact topic for platform-development inquiries.
