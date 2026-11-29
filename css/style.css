@@ -1,4 +1,4 @@
-:root{--black:#050505;--blue:#3479a7;--gold:#d0a900;--white:#fff;--light:#f4f5f6;--text:#222}
+:root{--black:#050505;--blue:#2b6b99;--gold:#d0a900;--white:#fff;--light:#f4f5f6;--text:#222;--navy:#0d1823;--radius-card:10px;--radius-button:5px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff;line-height:1.6}
 a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
 header{background:var(--black);position:sticky;top:0;z-index:10;border-bottom:1px solid #222}.nav{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -469,3 +469,39 @@ img{max-width:100%;height:auto}
   .insights-hero-copy{padding-right:0}
   .insights-hero-art{right:0;top:50%;width:130px;height:135px;justify-self:end;opacity:.16}
 }
+
+/* Phase 1: shared brand refinements; preserve page-specific layouts and accent palettes */
+.btn{border-radius:var(--radius-button);line-height:1.35;letter-spacing:.045em}
+.btn:focus-visible,.speaker:focus-visible,.brand-pathway-card a:focus-visible{outline:3px solid #d0a900;outline-offset:4px}
+.cta .btn:hover,.booking-band .btn:hover{background:#fff;color:var(--navy)}
+.hero h1{font-size:clamp(2.4rem,6.2vw,5rem);line-height:1.04;letter-spacing:-.035em}
+.section h2{line-height:1.16;letter-spacing:-.025em}
+.statement h2 .gold,.statement p .gold{color:#806400}
+.page-hero--icon,.page-hero--conversation{padding-block:60px}
+.page-hero--icon h1,.page-hero--conversation h1{font-size:clamp(2.2rem,4.6vw,3.65rem);line-height:1.08;letter-spacing:-.035em}
+.hero-categories svg{color:#8bc2e6}
+.brand-pathway-icon,.platform-feature .platform-icon,.platform-process-grid .platform-icon{width:46px;height:46px;border-radius:10px}
+.brand-pathway-icon svg,.platform-feature .platform-icon svg,.platform-process-grid .platform-icon svg{width:25px;height:25px;stroke-width:1.8}
+.brand-pathway-card,.speaker,.insight-card{border-radius:var(--radius-card);overflow:hidden}
+.speaker-copy h3{line-height:1.25}
+.profile-photo-wrap{border-radius:var(--radius-card);overflow:hidden}
+.profile-intro h1{font-size:clamp(2.5rem,5.4vw,4.75rem);line-height:1.04;letter-spacing:-.04em}
+.profile-actions.compact-profile-actions{flex-wrap:wrap}
+.profile-actions.compact-profile-actions .btn{padding:12px 15px;font-size:.78rem;white-space:normal;text-align:center}
+.profile-sidebar blockquote{border-radius:0 8px 8px 0}
+.streaming-platforms{padding:20px;border:1px solid #384552;border-radius:var(--radius-card);background:#101820}
+.streaming-platforms img{border-radius:5px}
+.founding-rate{border-radius:0 var(--radius-card) var(--radius-card) 0;background:linear-gradient(135deg,var(--navy),#172b40);box-shadow:0 10px 28px rgba(13,24,35,.12)}
+.founding-rate-price{font-size:clamp(2.4rem,4vw,3.2rem)}
+.representation-standard-rate{font-size:1.1rem;color:var(--navy);margin:8px 0 20px}
+.representation-standard-rate strong{font-size:1.55rem;color:var(--blue)}
+.platform-package-card{border-radius:var(--radius-card)}
+.platform-package-featured{border-color:#d9ad54}
+.home-credibility{background:var(--navy);color:#fff;padding:22px 0;border-bottom:1px solid #354455}
+.home-credibility-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;text-align:center}
+.home-credibility-item{padding:6px 16px;min-width:0}
+.home-credibility-item+ .home-credibility-item{border-left:1px solid #435363}
+.home-credibility-item strong{display:block;color:#edca71;font-size:clamp(1.15rem,2.3vw,1.65rem);line-height:1.2}
+.home-credibility-item span{display:block;color:#d5e0e9;font-size:.85rem;line-height:1.4;margin-top:5px}
+@media(max-width:760px){.page-hero--icon,.page-hero--conversation{padding-block:48px}.profile-intro h1{font-size:clamp(2.4rem,7vw,3.5rem)}}
+@media(max-width:520px){.home-credibility{padding:15px 0}.home-credibility-item{padding:4px 7px}.home-credibility-item strong{font-size:1.02rem}.home-credibility-item span{font-size:.73rem}.streaming-platforms{padding:12px}.page-hero--icon,.page-hero--conversation{padding-block:40px}}
