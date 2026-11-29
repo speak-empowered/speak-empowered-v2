@@ -1,2 +1,9 @@
 [build]
   publish = "."
+
+# Static images may be reused for one day; HTML and unversioned CSS/JS
+# retain Netlify's normal revalidation behavior.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
