@@ -58,8 +58,29 @@ document.querySelectorAll('.home-ticker').forEach(ticker => {
   }, { passive: true });
 });
 
-// Preselect the relevant contact topic for platform-development inquiries.
+// Preselect inquiry context from approved CTA destinations.
 const contactInterest = document.querySelector('form[name="contact"] select[name="interest"]');
-if (contactInterest && new URLSearchParams(window.location.search).get('interest') === 'platform') {
-  contactInterest.value = 'Creating My Own Platform';
+if (contactInterest) {
+  const params = new URLSearchParams(window.location.search);
+  const speaker = document.getElementById('contact-speaker');
+  const pkg = document.getElementById('contact-package');
+  const speakerGroup = document.getElementById('contact-speaker-group');
+  const packageGroup = document.getElementById('contact-package-group');
+  if (params.get('interest') === 'platform') {
+    contactInterest.value = 'Creating My Own Platform';
+    if (params.get('package') === 'foundation') pkg.value = 'Platform Foundation';
+    if (params.get('package') === 'podcast') pkg.value = 'Platform + Podcast Launch';
+  } else if (params.get('interest') === 'speaker') {
+    contactInterest.value = 'Interviewing a Speaker';
+    if (params.get('speaker') === 'eli') speaker.value = 'Eli Brackenbury';
+    if (params.get('speaker') === 'nathan') speaker.value = 'Nathan R Mitchell, MBA';
+  }
+  const sync = () => {
+    speakerGroup.hidden = contactInterest.value !== 'Interviewing a Speaker';
+    packageGroup.hidden = contactInterest.value !== 'Creating My Own Platform';
+    speaker.disabled = speakerGroup.hidden;
+    pkg.disabled = packageGroup.hidden;
+  };
+  contactInterest.addEventListener('change', sync);
+  sync();
 }
