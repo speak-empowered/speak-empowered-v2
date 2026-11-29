@@ -553,3 +553,14 @@ img{max-width:100%;height:auto}
   .home-ticker{overflow-x:auto}
   html{scroll-behavior:auto}
 }
+
+/* Phase 6: clear conversion pathways without competing primary CTAs. */
+.hero-conversion-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.hero-conversion-actions .hero-platform-link{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.hero-conversion-actions .hero-platform-link:hover{background:var(--gold);color:#111}
+.roster-booking-cta{margin-top:28px;text-align:center}
+.roster-booking-cta p{margin:0 0 12px}
+.submission-note{font-size:.9rem;color:#526474;margin:8px 0 0;line-height:1.55}
+#contact-form{scroll-margin-top:120px}
+#contact-form [hidden]{display:none}
+@media(max-width:540px){.hero-conversion-actions{gap:10px}.hero-conversion-actions .btn{width:100%;max-width:340px}.roster-booking-cta{margin-top:24px}}
