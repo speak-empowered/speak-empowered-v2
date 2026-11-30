@@ -7,3 +7,16 @@
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=86400, must-revalidate"
+
+# Retired Insights page: preserve existing links to the magazine.
+[[redirects]]
+  from = "/insights"
+  to = "https://leadempoweredtv.com/magazine.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/insights.html"
+  to = "https://leadempoweredtv.com/magazine.html"
+  status = 301
+  force = true
