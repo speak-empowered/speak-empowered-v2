@@ -502,3 +502,11 @@ img{max-width:100%;height:auto}
 #contact-form{scroll-margin-top:120px}
 #contact-form [hidden]{display:none}
 @media(max-width:540px){.hero-conversion-actions{gap:10px}.hero-conversion-actions .btn{width:100%;max-width:340px}.roster-booking-cta{margin-top:24px}}
+
+/* Homepage partner promotions: two balanced cards, stacked on small screens. */
+.curated-partner-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.curated-partner-row{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:start;gap:16px;padding:24px;min-width:0}
+.curated-partner-image{width:100%;min-height:115px;box-sizing:border-box}
+.curated-partner-image img{max-width:240px;max-height:95px}
+.curated-partner-action{grid-column:1;justify-self:start;align-self:end}
+@media(max-width:700px){.curated-partner-list{grid-template-columns:minmax(0,1fr);gap:14px}.curated-partner-row{padding:18px;gap:12px}}
