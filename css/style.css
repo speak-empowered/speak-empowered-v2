@@ -510,3 +510,8 @@ img{max-width:100%;height:auto}
 .curated-partner-image img{max-width:240px;max-height:95px}
 .curated-partner-action{grid-column:1;justify-self:start;align-self:end}
 @media(max-width:700px){.curated-partner-list{grid-template-columns:minmax(0,1fr);gap:14px}.curated-partner-row{padding:18px;gap:12px}}
+
+/* Three platform packages: desktop comparison, stacked on smaller screens. */
+@media(min-width:1000px){.platform-package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.platform-package-card{padding:35px 24px 30px}}
+@media(min-width:681px) and (max-width:999px){.platform-package-grid{grid-template-columns:1fr;max-width:680px;margin-inline:auto}}
+.platform-package-card:not(.platform-package-featured) .platform-package-note{color:#526474;font-size:.79rem;line-height:1.5;margin:-14px 0 24px}
