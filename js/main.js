@@ -70,6 +70,7 @@ if (contactInterest) {
     contactInterest.value = 'Creating My Own Platform';
     if (params.get('package') === 'foundation') pkg.value = 'Platform Foundation';
     if (params.get('package') === 'podcast') pkg.value = 'Platform + Podcast Launch';
+    if (params.get('package') === 'influence') pkg.value = 'Platform & Influence';
   } else if (params.get('interest') === 'speaker') {
     contactInterest.value = 'Interviewing a Speaker';
     if (params.get('speaker') === 'eli') speaker.value = 'Eli Brackenbury';
