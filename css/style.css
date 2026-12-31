@@ -188,7 +188,7 @@ img{max-width:100%;height:auto}
 .platform-hero .btn{box-shadow:0 12px 26px rgba(0,0,0,.3)}
 .platform-section-subtitle{max-width:730px;margin:12px auto 0;color:#5a6774;line-height:1.65}
 .platform-showcase{background:#f3f5f7;padding:74px 0 86px}
-.platform-showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.platform-showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .platform-showcase-card{background:#fff;border:1px solid #e0e5eb;border-radius:13px;overflow:hidden;box-shadow:0 15px 38px rgba(16,31,48,.08)}
 .platform-browser{display:block;background:#111b29;padding:12px 12px 0;color:#fff}
 .platform-browser-bar{display:flex;align-items:center;gap:18px;background:#e9edf2;color:#526171;border-radius:8px 8px 0 0;padding:10px 14px;font-size:.72rem;letter-spacing:.015em}
